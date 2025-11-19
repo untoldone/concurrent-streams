@@ -5,7 +5,7 @@ module.exports = function(inputStream) {
     transform(chunk, _, cb) {
       setTimeout(() => {
         cb(null, chunk * 5);
-      }, 1000);
+      }, 10);
     },
     objectMode: true
   });

@@ -1,4 +1,4 @@
-const workerTransform = require('./worker_transform');
+const WorkerTransform = require('./worker_transform');
 const path = require('path');
 const { Readable, Transform } = require('stream');
 
@@ -19,9 +19,11 @@ var r = new Readable({
 
 var t = new Transform({
   transform(chunk, _, cb) {
-    cb(null, chunk.toString() + "\n");
+    setTimeout(() => {
+      cb(null, chunk.toString() + "\n");
+    }, 100);
   },
   objectMode: true
 })
 
-r.pipe(workerTransform(13, modulePath)).pipe(t).pipe(process.stdout);
+r.pipe(new WorkerTransform({ concurency: 13, modulePath })).pipe(t).pipe(process.stdout);
